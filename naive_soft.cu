@@ -4,9 +4,10 @@
 __global__ void softmax(float *input,float *output, int M, int N){
 
     int row = blockDim.x * blockIdx.x + threadIdx.x;
+    if (row >= M) return;
 
-    int x_max =-INFINITY;
-    int norm =0.0f;
+    float x_max =-INFINITY;
+    float norm =0.0f;
     for (int col =0;col <N;col++){
 
 

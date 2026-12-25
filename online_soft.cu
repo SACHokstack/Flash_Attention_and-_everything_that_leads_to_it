@@ -4,9 +4,10 @@
 __global__ void online_softmax(float *input,float *output,int M,int N){
 
     int row = blockDim.x * blockIdx.x + threadIdx.x;
+    if (row >= M) return;
 
-    int x_max = -INFINITY;
-    int norm =0.0f;
+    float x_max = -INFINITY;
+    float norm =0.0f;
 
     for( int col=0;col <N;col++){
         int i =row * N +col;
@@ -25,6 +26,6 @@ __global__ void online_softmax(float *input,float *output,int M,int N){
     for ( int col=0;col <N;col++){
         int i = row * N + col;
 
-        output[i] = expf(curr -x_max)/norm;
+        output[i] = expf(input[i] -x_max)/norm;
     }
 }
